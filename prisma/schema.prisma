@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id            Int         @id @default(autoincrement())
+  title         String
+  description   String
+  price         Float
+  originalPrice Float?
+  discount      Int?
+  stock         Int         @default(100)
+  category      String
+  images        String[]    
+  ratings       Float       @default(0)
+  reviews       Int         @default(0)
+  highlights    String[]
+  orderItems    OrderItem[]
+  wishlistItems WishlistItem[]
+  createdAt     DateTime    @default(now())
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  orderCode  String      @unique
+  userId     Int
+  total      Float
+  status     String      @default("CONFIRMED")
+  paymentMethod String
+  paymentStatus String    @default("PAID")
+  transactionId String?
+  name       String
+  address    String
+  city       String
+  zip        String
+  deliveryBy DateTime?
+  createdAt  DateTime    @default(now())
+  items      OrderItem[]
+  user       User        @relation(fields: [userId], references: [id])
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  price     Float
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model User {
+  id          Int            @id @default(autoincrement())
+  name        String
+  email       String         @unique
+  password    String?
+  city        String?
+  state       String?
+  pincode     String?
+  address     String?
+  phone       String?
+  isDefault   Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  orders      Order[]
+  wishlist    WishlistItem[]
+}
+
+model WishlistItem {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  productId Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+}
