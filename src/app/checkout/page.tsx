@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE } from "@/lib/constants";
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
 import { useState } from "react";
@@ -70,7 +71,7 @@ export default function CheckoutPage() {
         paymentDetails,
       };
 
-      const res = await fetch("http://localhost:5000/api/orders/checkout", {
+      const res = await fetch(`${API_BASE}/orders/checkout`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),

@@ -2,6 +2,7 @@
 
 import { useAuth } from "@/context/AuthContext";
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import { API_BASE } from "@/lib/constants";
 
 type WishlistProduct = {
   id: number;
@@ -30,7 +31,6 @@ type WishlistContextType = {
 };
 
 const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
-const API_BASE = "http://localhost:5000/api";
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();

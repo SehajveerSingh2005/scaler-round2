@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE } from "@/lib/constants";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -28,7 +29,7 @@ export default function OrderConfirmationPage() {
   useEffect(() => {
     const loadOrder = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/orders/code/${id}`, { cache: "no-store" });
+        const res = await fetch(`${API_BASE}/orders/code/${id}`, { cache: "no-store" });
         if (!res.ok) return;
         setOrder((await res.json()) as OrderDetails);
       } catch (error) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { API_BASE } from "@/lib/constants";
 import { useAuth } from "@/context/AuthContext";
 import { useEffect, useState } from "react";
 import Image from "next/image";
@@ -49,7 +50,7 @@ export default function OrdersPage() {
       }
 
       try {
-        const res = await fetch(`http://localhost:5000/api/orders?userId=${user.id}`, { cache: "no-store" });
+        const res = await fetch(`${API_BASE}/orders?userId=${user.id}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Failed to load orders");
         const data = (await res.json()) as Order[];
         setOrders(data);

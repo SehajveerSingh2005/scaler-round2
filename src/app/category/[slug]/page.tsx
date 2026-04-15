@@ -1,3 +1,4 @@
+import { API_BASE } from '@/lib/constants';
 import CategoryBar from '@/components/CategoryBar';
 import HeroBanner from '@/components/HeroBanner';
 import ProductRow from '@/components/ProductRow';
@@ -191,7 +192,7 @@ const categoryConfigs: Record<string, CategoryConfig> = {
 
 async function getProducts(category: string) {
   try {
-    const res = await fetch(`http://localhost:5000/api/products?category=${encodeURIComponent(category)}`, {
+    const res = await fetch(`${API_BASE}/products?category=${encodeURIComponent(category)}`, {
       cache: 'no-store',
     });
     if (res.ok) {

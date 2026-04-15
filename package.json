@@ -9,10 +9,12 @@
     "fullstack": "npm run backend & npm run dev",
     "build": "next build",
     "start": "next start",
+    "backend-prod": "node server/server.js",
     "lint": "eslint",
     "seed": "npx prisma db seed"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.3",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "cors": "^2.8.6",
@@ -24,7 +26,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@prisma/client": "^6.19.3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

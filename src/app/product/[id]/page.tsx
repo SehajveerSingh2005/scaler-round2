@@ -3,6 +3,8 @@ import ProductGallery from '@/components/ProductGallery';
 import WishlistToggleBtn from '@/components/WishlistToggleBtn';
 import { notFound } from 'next/navigation';
 
+import { API_BASE } from '@/lib/constants';
+
 type Product = {
   id: number;
   title: string;
@@ -23,7 +25,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   let product: Product | null = null;
 
   try {
-    const res = await fetch(`http://localhost:5000/api/products/${id}`, {
+    const res = await fetch(`${API_BASE}/products/${id}`, {
       cache: 'no-store',
     });
     if (res.ok) {

@@ -1,3 +1,4 @@
+import { API_BASE } from '@/lib/constants';
 import prisma from '@/lib/db';
 import ProductCard from '@/components/ProductCard';
 import CategoryBar from '@/components/CategoryBar';
@@ -17,7 +18,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
   // Fetch from Express Backend
   let products: any[] = [];
   try {
-    const searchUrl = new URL(`http://localhost:5000/api/products`);
+    const searchUrl = new URL(`${API_BASE}/products`);
     if (query) searchUrl.searchParams.set('q', query);
     if (category) searchUrl.searchParams.set('category', category);
     if (minPrice) searchUrl.searchParams.set('minPrice', minPrice);

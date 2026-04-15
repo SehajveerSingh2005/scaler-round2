@@ -3,6 +3,7 @@
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { API_BASE } from "@/lib/constants";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -38,7 +39,7 @@ export default function ProfilePage() {
       }
 
       try {
-        const res = await fetch(`http://localhost:5000/api/users/${user.id}`, { cache: "no-store" });
+        const res = await fetch(`${API_BASE}/users/${user.id}`, { cache: "no-store" });
         if (!res.ok) throw new Error("Failed to load profile");
         setProfile((await res.json()) as ProfilePayload);
       } catch (error) {
